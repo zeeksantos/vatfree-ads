@@ -136,7 +136,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}@media
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 
 /* explainer flow */
-.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.how-head{align-items:end}.how-head h2{max-width:14em}.how-head .lede b{color:var(--ink)}
+.divlabel{display:flex;align-items:center;gap:16px;margin-top:48px;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.divlabel::before,.divlabel::after{content:"";flex:1;height:1px;background:#E2E8F0}.divlabel span{flex:0 1 auto;text-align:center}
 .flowcol{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
 .flowcol.good{border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
 .flowcol h3{display:flex;align-items:center;gap:10px;font-size:18px}
@@ -495,11 +497,13 @@ footer .logo{color:#fff}
 </div></section>
 
 <section class="band white" id="how"><div class="wrap">
-  <div class="rv"><span class="kick">How it works</span>
-  <h2>Spending on Meta Ads? Make Sure You're Not Paying More Than You Should.</h2>
-  <p class="lede" style="margin-top:14px">Did you know that the way your Meta Ads account is set up can affect how VAT is applied to your advertising expenses?</p>
-  <p class="lede" style="margin-top:12px">Under the VAT on Digital Services Law (RA 12023), digital advertising purchases may have different VAT treatment depending on the buyer and transaction.</p>
-  <p class="lede" style="margin-top:12px"><b style="color:var(--ink)">Here's why having the right business setup matters.</b></p></div>
+  <div class="split how-head rv">
+    <div><span class="kick">How it works</span>
+    <h2>Spending on Meta Ads? Don't pay more than you should.</h2></div>
+    <div><p class="lede">The way your Meta Ads account is set up affects how VAT is applied to your ad spend.</p>
+    <p class="lede" style="margin-top:12px">Under the VAT on Digital Services Law (<b>RA 12023</b>), digital ads can have a different VAT treatment depending on who's buying and how the transaction is set up.</p></div>
+  </div>
+  <p class="divlabel rv"><span>Here's why the right business setup matters</span></p>
   <div class="flow">
     <div class="flowcol rv"><h3>Without setup <span class="pill">Default</span></h3>
       <ol class="steps"><li><b>1</b><span>Meta treats your ad account like a regular consumer.</span></li><li><b>2</b><span>12% VAT is added on top of every ad charge, automatically.</span></li><li><b>3</b><span>Your budget shrinks before your ads even run, and your bookkeeper has more to reconcile.</span></li></ol></div>
