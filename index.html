@@ -461,7 +461,35 @@ footer .logo{color:#fff}
   summary{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:480px){nav .nlong{display:none}}</style>
+@media(max-width:480px){nav .nlong{display:none}}.vch{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;margin-top:32px;background:#fff;border:2px dashed var(--amber);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.vch::before,.vch::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;background:var(--paper);border:2px dashed var(--amber);border-radius:50%}
+.vch::before{left:-15px}.vch::after{right:-15px}
+.vch-amt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:24px 34px;background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;text-align:center}
+.vch-amt small{font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C7D2EA}
+.vch-amt b{font:800 44px/1 Poppins,Inter,sans-serif;color:var(--amber)}
+.vch-amt span{font:800 18px Poppins,Inter,sans-serif;letter-spacing:.2em}
+.vch-body{padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.vch-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#FEF2F2;color:var(--red);font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.vch-tag i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:vchP 1.4s infinite}
+@keyframes vchP{50%{opacity:.25}}
+.vch-body h3{font:800 22px/1.25 Poppins,Inter,sans-serif;color:var(--ink);margin:4px 0 0}
+.vch-body p{color:var(--muted);margin:0}
+.vch-body p b{color:var(--ink)}
+.vch-cd{display:flex;gap:8px;margin-top:8px}
+.vch-cd div{min-width:58px;text-align:center;background:var(--sky);border-radius:10px;padding:8px 6px}
+.vch-cd b{display:block;font:800 22px/1 Poppins,Inter,sans-serif;color:var(--blue2)}
+.vch-cd small{font:600 11px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.vch-act{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:8px;padding:22px 26px;border-left:2px dashed var(--amber);background:var(--amberbg);min-width:240px;text-align:center}
+.vch-act>small{font:600 12px Inter,sans-serif;color:var(--muted)}
+.vch-code{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 18px Poppins,Inter,sans-serif;letter-spacing:.12em;color:var(--blue2);background:#fff;border:2px dashed var(--blue);border-radius:10px;padding:10px 14px;cursor:pointer}
+.vch-code span{font:600 12px Inter,sans-serif;letter-spacing:0;color:#fff;background:var(--blue);border-radius:6px;padding:4px 8px}
+.vch-code.ok span{background:var(--green2)}
+.vch-act .btn{justify-content:center}
+.vch-note{font-size:12px!important}
+@media(max-width:860px){.vch{grid-template-columns:1fr}.vch::before,.vch::after{display:none}.vch-amt{flex-direction:row;gap:10px;padding:18px}.vch-amt b{font-size:36px}.vch-act{border-left:0;border-top:2px dashed var(--amber);min-width:0}}
+@media(max-width:400px){.vch-cd div{min-width:0;flex:1}.vch-body{padding:20px 18px}}
+.fvch{display:flex;align-items:center;gap:8px;background:var(--mint);color:var(--green2);font:600 14px Inter,sans-serif;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+</style>
 
 <nav><div class="navin">
   <a class="logo" href="#top"><span class="mk"><svg viewBox="0 0 24 24" fill="none"><path class="u" d="M2.9 5.5l6.9 6.9 7.5-6.9" stroke="#A9C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="u" d="M19.3 7.4l2.4-.6" stroke="#A9C6FF" stroke-width="1.5" stroke-linecap="round"/><path d="M7.4 15.2l3.3 3.3 8.6-9.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wm">VATFree<b>Ads</b></span></a>
@@ -613,7 +641,21 @@ footer .logo{color:#fff}
 
 <section class="band" id="pricing"><div class="wrap">
   <div class="rv"><span class="kick">Pricing</span><h2>One simple price. ₱10,000 per ad account.</h2></div>
-  <div class="voucher rv" id="promoBar"><div><b>Limited-time promo: ₱5,000 off</b> <span class="muted">· until December 24 only</span></div><a class="code" href="#apply" style="text-decoration:none">Check your eligibility →</a></div>
+  <div class="vch rv" id="promoBar" role="region" aria-label="Limited-time voucher">
+    <div class="vch-amt"><small>Voucher</small><b>₱5,000</b><span>OFF</span></div>
+    <div class="vch-body">
+      <span class="vch-tag"><i></i> Limited time only</span>
+      <h3>₱5,000 off your ad account setup</h3>
+      <p>Pay just <b>₱10,000</b> instead of ₱15,000 per ad account. Valid until <b>December 24, 2026</b> only.</p>
+      <div class="vch-cd" id="vchCd" aria-live="polite"><div><b id="cdD">0</b><small>days</small></div><div><b id="cdH">00</b><small>hrs</small></div><div><b id="cdM">00</b><small>mins</small></div><div><b id="cdS">00</b><small>secs</small></div></div>
+    </div>
+    <div class="vch-act">
+      <small>Your voucher code</small>
+      <button type="button" class="vch-code" id="vchCode" aria-label="Copy voucher code VATFREE5K">VATFREE5K <span id="vchCopy">Copy</span></button>
+      <a class="btn pri" href="#apply" id="vchClaim">Claim voucher <span class="ar">→</span></a>
+      <small class="vch-note">Applied when you check your eligibility</small>
+    </div>
+  </div>
   <div class="plans" style="grid-template-columns:minmax(0,480px);justify-content:center">
     <div class="plan star rv"><span class="tag" id="promoTag">Promo until Dec 24</span><h3>Ad account setup</h3><div class="price"><span id="pNow">₱10,000</span> <small id="pWas" style="text-decoration:line-through">₱15,000</small></div><p class="muted">Per ad account, one-time. Same price for every account you add.</p><ul><li>Business tax details setup on your ad account</li><li>Walkthrough with your team after setup</li><li>Support on Messenger</li><li>No monthly fees, no hidden charges</li></ul><a class="btn grn" href="#apply">Check your eligibility <span class="ar">→</span></a></div>
   </div>
@@ -794,6 +836,16 @@ function done(ic,cls,h,p,est,cta){show('<div class="qz-r '+cls+'"><span class="q
 back.onclick=()=>{if(step.textContent==="Your result"){i=A.bir==="no"?0:QS.length-1}else i=Math.max(0,i-1);ask()};
 ask();}
 
+
+/* voucher: countdown, copy, claim */
+{const END=Date.parse("2026-12-24T23:59:59+08:00"),CODE="VATFREE5K",p=n=>String(n).padStart(2,"0");
+const tick=()=>{let t=Math.max(0,END-Date.now());const d=Math.floor(t/864e5);t%=864e5;const h=Math.floor(t/36e5);t%=36e5;const m=Math.floor(t/6e4),sec=Math.floor(t%6e4/1e3);
+$("cdD").textContent=d;$("cdH").textContent=p(h);$("cdM").textContent=p(m);$("cdS").textContent=p(sec)};
+if(Date.now()<=END){tick();setInterval(tick,1000)}
+const copy=()=>{try{navigator.clipboard.writeText(CODE).catch(()=>{})}catch(e){}const b=$("vchCode");b.classList.add("ok");$("vchCopy").textContent="Copied";setTimeout(()=>{b.classList.remove("ok");$("vchCopy").textContent="Copy"},2000)};
+$("vchCode").onclick=copy;
+$("vchClaim").addEventListener("click",()=>{copy();const msg=$("fMsg");if(msg&&!/VATFREE5K/.test(msg.value)){msg.value=("Voucher: "+CODE+(msg.value?"\n"+msg.value:"")).trim()}
+const F=$("applyF");if(F&&!$("fVch")){const n=document.createElement("div");n.className="fvch";n.id="fVch";n.textContent="✓ Voucher VATFREE5K applied: ₱5,000 off";F.insertBefore(n,F.querySelector(".fr"))}});}
 /* promo: auto-ends after Dec 24, 2026 (PH time) */
 if(Date.now()>Date.parse("2026-12-24T23:59:59+08:00")){$("promoBar").hidden=true;$("promoTag").hidden=true;$("pWas").hidden=true;$("pNow").textContent="₱15,000";document.querySelector("#pricing h2").textContent="One simple price. ₱15,000 per ad account.";}
 
