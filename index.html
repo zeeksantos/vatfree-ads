@@ -613,9 +613,9 @@ footer .logo{color:#fff}
 
 <section class="band" id="pricing"><div class="wrap">
   <div class="rv"><span class="kick">Pricing</span><h2>One simple price. ₱10,000 per ad account.</h2></div>
-  <div class="voucher rv" id="promoBar"><div><b>Limited-time promo: ₱5,000 off</b> <span class="muted">· until December 15 only</span></div><a class="code" href="#apply" style="text-decoration:none">Check your eligibility →</a></div>
+  <div class="voucher rv" id="promoBar"><div><b>Limited-time promo: ₱5,000 off</b> <span class="muted">· until December 24 only</span></div><a class="code" href="#apply" style="text-decoration:none">Check your eligibility →</a></div>
   <div class="plans" style="grid-template-columns:minmax(0,480px);justify-content:center">
-    <div class="plan star rv"><span class="tag" id="promoTag">Promo until Dec 15</span><h3>Ad account setup</h3><div class="price"><span id="pNow">₱10,000</span> <small id="pWas" style="text-decoration:line-through">₱15,000</small></div><p class="muted">Per ad account, one-time. Same price for every account you add.</p><ul><li>Business tax details setup on your ad account</li><li>Walkthrough with your team after setup</li><li>Support on Messenger</li><li>No monthly fees, no hidden charges</li></ul><a class="btn grn" href="#apply">Check your eligibility <span class="ar">→</span></a></div>
+    <div class="plan star rv"><span class="tag" id="promoTag">Promo until Dec 24</span><h3>Ad account setup</h3><div class="price"><span id="pNow">₱10,000</span> <small id="pWas" style="text-decoration:line-through">₱15,000</small></div><p class="muted">Per ad account, one-time. Same price for every account you add.</p><ul><li>Business tax details setup on your ad account</li><li>Walkthrough with your team after setup</li><li>Support on Messenger</li><li>No monthly fees, no hidden charges</li></ul><a class="btn grn" href="#apply">Check your eligibility <span class="ar">→</span></a></div>
   </div>
 </div></section>
 
@@ -794,8 +794,8 @@ function done(ic,cls,h,p,est,cta){show('<div class="qz-r '+cls+'"><span class="q
 back.onclick=()=>{if(step.textContent==="Your result"){i=A.bir==="no"?0:QS.length-1}else i=Math.max(0,i-1);ask()};
 ask();}
 
-/* promo: auto-ends after Dec 15, 2026 (PH time) */
-if(Date.now()>Date.parse("2026-12-15T23:59:59+08:00")){$("promoBar").hidden=true;$("promoTag").hidden=true;$("pWas").hidden=true;$("pNow").textContent="₱15,000";document.querySelector("#pricing h2").textContent="One simple price. ₱15,000 per ad account.";}
+/* promo: auto-ends after Dec 24, 2026 (PH time) */
+if(Date.now()>Date.parse("2026-12-24T23:59:59+08:00")){$("promoBar").hidden=true;$("promoTag").hidden=true;$("pWas").hidden=true;$("pNow").textContent="₱15,000";document.querySelector("#pricing h2").textContent="One simple price. ₱15,000 per ad account.";}
 
 /* testimonials carousel */
 {const T=$("tcT"),cards=[...T.querySelectorAll(".tc-card")],N=cards.length,D=$("tcD");let k=0,timer=null;
