@@ -651,7 +651,7 @@ footer .logo{color:#fff}
     </div>
     <div class="vch-act">
       <small>Your voucher code</small>
-      <button type="button" class="vch-code" id="vchCode" aria-label="Copy voucher code VATFREE5K">VATFREE5K <span id="vchCopy">Copy</span></button>
+      <button type="button" class="vch-code" id="vchCode" aria-label="Apply voucher code VATFREE5K">VATFREE5K <span id="vchCopy">Tap to apply</span></button>
       <a class="btn pri" href="#apply" id="vchClaim">Claim voucher <span class="ar">→</span></a>
       <small class="vch-note">Applied when you check your eligibility</small>
     </div>
@@ -714,10 +714,7 @@ footer .logo{color:#fff}
         <div class="fr"><label for="fAcc">Number of ad accounts</label><select id="fAcc" name="ad_accounts" required><option value="">Select</option><option>1</option><option>2–3</option><option>4–5</option><option>6–10</option><option>10+</option></select></div>
       </div>
       <div class="fr"><label for="fMsg">Anything we should know? <span class="muted">(optional)</span></label><textarea id="fMsg" name="message" rows="3" placeholder="e.g. We run ads for 2 brands under one Business Manager"></textarea></div>
-      <div class="f2 fcodes">
-        <div class="fr"><label for="fVc">Voucher code <span class="muted">(optional)</span></label><input id="fVc" name="voucher_code" autocomplete="off" placeholder="e.g. VATFREE5K" style="text-transform:uppercase"></div>
-        <div class="fr"><label for="fRef">Referral code <span class="muted">(optional)</span></label><input id="fRef" name="referral_code" autocomplete="off" placeholder="Who referred you?" style="text-transform:uppercase"></div>
-      </div>
+      <div class="fr"><label for="fVc">Voucher or referral code <span class="muted">(optional)</span></label><input id="fVc" name="promo_code" autocomplete="off" placeholder="e.g. VATFREE5K or your referrer's code" style="text-transform:uppercase"></div>
       <p class="fhint" id="fVcHint" hidden></p>
       <label class="ck"><input type="checkbox" id="fOk" name="consent" value="Yes" required><span>I agree that VATFree Ads may use these details to assess my eligibility and contact me, in line with the Data Privacy Act of 2012.</span></label>
       <p class="ferr" id="fErr" role="alert"></p>
@@ -847,17 +844,19 @@ ask();}
 const tick=()=>{let t=Math.max(0,END-Date.now());const d=Math.floor(t/864e5);t%=864e5;const h=Math.floor(t/36e5);t%=36e5;const m=Math.floor(t/6e4),sec=Math.floor(t%6e4/1e3);
 $("cdD").textContent=d;$("cdH").textContent=p(h);$("cdM").textContent=p(m);$("cdS").textContent=p(sec)};
 if(Date.now()<=END){tick();setInterval(tick,1000)}
-const copy=()=>{try{navigator.clipboard.writeText(CODE).catch(()=>{})}catch(e){}const b=$("vchCode");b.classList.add("ok");$("vchCopy").textContent="Copied";setTimeout(()=>{b.classList.remove("ok");$("vchCopy").textContent="Copy"},2000)};
-$("vchCode").onclick=copy;
-const vc=$("fVc"),rf=$("fRef"),hint=$("fVcHint");
+const copy=()=>{try{navigator.clipboard.writeText(CODE).catch(()=>{})}catch(e){}const b=$("vchCode");b.classList.add("ok");$("vchCopy").textContent="Applied ✓";setTimeout(()=>{b.classList.remove("ok");$("vchCopy").textContent="Tap to apply"},2500)};
+
+const vc=$("fVc"),hint=$("fVcHint");
 const chk=()=>{const v=vc.value.trim().toUpperCase();if(!v){hint.hidden=true;return}hint.hidden=false;
 if(v===CODE&&Date.now()<=END){hint.className="fhint ok";hint.textContent="✓ Voucher "+CODE+" applied: ₱5,000 off"}
 else{hint.className="fhint";hint.textContent=v===CODE?"This voucher has expired. We'll still check your eligibility.":"We'll verify this code when we review your request."}};
 vc.addEventListener("input",chk);
-$("vchClaim").addEventListener("click",()=>{copy();vc.value=CODE;chk()});
+const apply=e=>{if(e)e.preventDefault();copy();vc.value=CODE;chk();$("apply").scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});setTimeout(()=>{try{$("fName").focus({preventScroll:true})}catch(_){}},reduce?0:600)};
+$("vchCode").onclick=apply;$("vchClaim").addEventListener("click",apply);
 const q=new URLSearchParams(location.search),r=q.get("ref")||q.get("referral")||q.get("r"),v=q.get("voucher");
-if(r){rf.value=r.toUpperCase().slice(0,40);try{sessionStorage.setItem("vf_ref",rf.value)}catch(e){}}else{try{const x=sessionStorage.getItem("vf_ref");if(x)rf.value=x}catch(e){}}
-if(v){vc.value=v.toUpperCase().slice(0,40);chk()}}
+if(v){vc.value=v.toUpperCase().slice(0,40);chk()}
+else if(r){vc.value=r.toUpperCase().slice(0,40);try{sessionStorage.setItem("vf_ref",vc.value)}catch(e){}chk()}
+else{try{const x=sessionStorage.getItem("vf_ref");if(x){vc.value=x;chk()}}catch(e){}}}
 
 /* promo: auto-ends after Dec 24, 2026 (PH time) */
 if(Date.now()>Date.parse("2026-12-24T23:59:59+08:00")){$("promoBar").hidden=true;$("promoTag").hidden=true;$("pWas").hidden=true;$("pNow").textContent="₱15,000";document.querySelector("#pricing h2").textContent="One simple price. ₱15,000 per ad account.";}
@@ -898,7 +897,7 @@ F.addEventListener("submit",async e=>{e.preventDefault();
   bad.forEach(x=>{if(x.type!=="radio"&&x.type!=="checkbox")x.classList.add("bad")});
   if(bad.length){err.textContent="Please complete the highlighted fields and tick the consent box.";(bad[0].type==="radio"?bad[0].nextElementSibling:bad[0]).scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return}
   const fd=new FormData(F),g=k=>(fd.get(k)||"").toString().trim();
-  const sum="Name: "+g("name")+"\nBusiness: "+g("business")+"\nEmail: "+g("email")+"\nMobile: "+g("mobile")+"\nMonthly ad spend: "+g("monthly_spend")+"\nAd accounts: "+g("ad_accounts")+(g("voucher_code")?"\nVoucher: "+g("voucher_code"):"")+(g("referral_code")?"\nReferral: "+g("referral_code"):"")+(g("message")?"\nNotes: "+g("message"):"");
+  const sum="Name: "+g("name")+"\nBusiness: "+g("business")+"\nEmail: "+g("email")+"\nMobile: "+g("mobile")+"\nMonthly ad spend: "+g("monthly_spend")+"\nAd accounts: "+g("ad_accounts")+(g("promo_code")?"\nVoucher/referral code: "+g("promo_code"):"")+(g("message")?"\nNotes: "+g("message"):"");
   const btn=$("fBtn");btn.disabled=true;btn.firstChild.textContent="Sending… ";
   let ok=false;try{const r=await fetch("https://hooks.zapier.com/hooks/catch/23297713/eQGwBKp7msxwZfl4/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});ok=r.ok}catch(_){ok=false}
   $("fSum").textContent=sum;
