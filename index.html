@@ -838,7 +838,7 @@ F.addEventListener("submit",async e=>{e.preventDefault();
   const fd=new FormData(F),g=k=>(fd.get(k)||"").toString().trim();
   const sum="Name: "+g("name")+"\nBusiness: "+g("business")+"\nEmail: "+g("email")+"\nMobile: "+g("mobile")+"\nMonthly ad spend: "+g("monthly_spend")+"\nAd accounts: "+g("ad_accounts")+(g("message")?"\nNotes: "+g("message"):"");
   const btn=$("fBtn");btn.disabled=true;btn.firstChild.textContent="Sending… ";
-  let ok=false;try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});ok=r.ok}catch(_){ok=false}
+  let ok=false;try{const r=await fetch("https://hooks.zapier.com/hooks/catch/23297713/eQGwBKp7msxwZfl4/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});ok=r.ok}catch(_){ok=false}
   $("fSum").textContent=sum;
   if(ok){$("fDoneH").textContent="Request received.";$("fDoneP").textContent="Salamat! We'll review your details and reply within one business day. For a faster reply, send us a message too.";}
   else{$("fDoneH").textContent="One last step.";$("fDoneP").textContent="We couldn't send the form from here. Copy your details below and send them to us on Messenger so we can check your eligibility.";}
