@@ -489,7 +489,8 @@ footer .logo{color:#fff}
 @media(max-width:860px){.vch{grid-template-columns:1fr}.vch::before,.vch::after{display:none}.vch-amt{flex-direction:row;gap:10px;padding:18px}.vch-amt b{font-size:36px}.vch-act{border-left:0;border-top:2px dashed var(--amber);min-width:0}}
 @media(max-width:400px){.vch-cd div{min-width:0;flex:1}.vch-body{padding:20px 18px}}
 .fvch{display:flex;align-items:center;gap:8px;background:var(--mint);color:var(--green2);font:600 14px Inter,sans-serif;border-radius:10px;padding:10px 14px;margin-bottom:14px}
-.fcodes{margin-top:2px}.fhint{font:600 13px Inter,sans-serif;color:var(--muted);background:var(--sky);border-radius:10px;padding:9px 12px;margin:-4px 0 12px}.fhint.ok{color:var(--green2);background:var(--mint)}</style>
+.fcodes{margin-top:2px}.fhint{font:600 13px Inter,sans-serif;color:var(--muted);background:var(--sky);border-radius:10px;padding:9px 12px;margin:-4px 0 12px}.fhint.ok{color:var(--green2);background:var(--mint)}.fnext{margin:18px 0 12px;font-size:15px;color:var(--ink2)}.fbig{width:100%;justify-content:center;min-height:54px;font-size:17px}
+</style>
 
 <nav><div class="navin">
   <a class="logo" href="#top"><span class="mk"><svg viewBox="0 0 24 24" fill="none"><path class="u" d="M2.9 5.5l6.9 6.9 7.5-6.9" stroke="#A9C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="u" d="M19.3 7.4l2.4-.6" stroke="#A9C6FF" stroke-width="1.5" stroke-linecap="round"/><path d="M7.4 15.2l3.3 3.3 8.6-9.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wm">VATFree<b>Ads</b></span></a>
@@ -726,7 +727,8 @@ footer .logo{color:#fff}
       <h3 id="fDoneH">Request received.</h3>
       <p id="fDoneP" class="muted">We'll review your details and reply within one business day.</p>
       <pre id="fSum" class="fsum"></pre>
-      <a class="btn grn" id="fMsgr" href="https://m.me/vatfreeads" target="_blank" rel="noopener">Continue on Messenger <span class="ar">→</span></a>
+      <p class="fnext"><b>Last step:</b> tap below to open Messenger and get your next steps. This is where we'll update you on your application.</p>
+      <a class="btn grn fbig" id="fMsgr" href="https://m.me/vatfreeads?ref=eligibility_form" target="_blank" rel="noopener">Get my next steps on Messenger <span class="ar">→</span></a>
     </div>
   </div>
 </div></section>
@@ -901,7 +903,7 @@ F.addEventListener("submit",async e=>{e.preventDefault();
   const btn=$("fBtn");btn.disabled=true;btn.firstChild.textContent="Sending… ";
   let ok=false;try{const r=await fetch("https://hooks.zapier.com/hooks/catch/23297713/eQGwBKp7msxwZfl4/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});ok=r.ok}catch(_){ok=false}
   $("fSum").textContent=sum;
-  if(ok){$("fDoneH").textContent="Request received.";$("fDoneP").textContent="Salamat! We'll review your details and reply within one business day. For a faster reply, send us a message too.";}
+  if(ok){$("fDoneH").textContent="Request received.";$("fDoneP").textContent="Salamat! Your form is in. All updates on your application will be sent through Messenger.";}
   else{$("fDoneH").textContent="One last step.";$("fDoneP").textContent="We couldn't send the form from here. Copy your details below and send them to us on Messenger so we can check your eligibility.";}
   try{if(window.fbq)fbq("track","Lead")}catch(_){}
   F.hidden=true;$("fDone").hidden=false;$("fDone").scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});
